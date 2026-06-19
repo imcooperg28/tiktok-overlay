@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+  iframe{
+    width:100vw;height:100vh;border:0;position:absolute;top:0;left:0;
+    opacity:0;transition:opacity .6s ease;pointer-events:none
+  }
+  iframe.active{opacity:1}
+</style>
+</head>
+<body>
+  <iframe id="a" src="https://tikfinity.zerody.one/widget/topgifter?cid=3195145" allowtransparency="true"></iframe>
+  <iframe id="b" src="https://tikfinity.zerody.one/widget/topliker?cid=3195145" allowtransparency="true"></iframe>
+  <script>
+    const f = [document.getElementById('a'), document.getElementById('b')];
+    let i = 0;
+    f[0].classList.add('active');
+    setInterval(() => {
+      f[i].classList.remove('active');
+      i = (i + 1) % f.length;
+      f[i].classList.add('active');
+    }, 12000); // swap every 12s — change this number to adjust timing
+  </script>
+</body>
+</html>
